@@ -19,6 +19,7 @@ Then open <http://127.0.0.1:4186>. Opening `index.html` straight from disk (`fil
 - Anyone can open it without an account or sign-in.
 - Only the account owner can change it. Visitors cannot edit the site: what they do (gift helper answers, cart, card text) stays in their own browser and disappears on reload. Others can read or copy the public code, but a copy elsewhere never changes this site.
 - To update the site, commit and push to `main`; GitHub republishes within a minute or two.
+- Link previews (WhatsApp, X…): the page has a canonical address and `og:`/`twitter:` tags pointing at `images/og-tayf.jpg` (1200×630: the ورد الطائف photo beside «طَيْف — هدية تشبه من تحب», rendered from HTML in headless Chrome with the site's fonts). Apps cache previews, so a link already shared before 3 Dec 2026 may keep its old (image-less) preview for a while.
 - `.nojekyll` tells GitHub to serve the files as they are. `.gitignore` keeps local-only files (preview config) out of the repository.
 
 ## Files

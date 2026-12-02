@@ -12,6 +12,15 @@ python3 -m http.server 4186 --bind 127.0.0.1
 
 Then open <http://127.0.0.1:4186>. Opening `index.html` straight from disk (`file://`) was not tested.
 
+## Public website (GitHub Pages)
+
+**https://talal705.github.io/tayf-perfumes/** is served by GitHub Pages from the `main` branch of the public repository `talal705/tayf-perfumes` (published 3 Dec 2026).
+
+- Anyone can open it without an account or sign-in.
+- Only the account owner can change it. Visitors cannot edit the site: what they do (gift helper answers, cart, card text) stays in their own browser and disappears on reload. Others can read or copy the public code, but a copy elsewhere never changes this site.
+- To update the site, commit and push to `main`; GitHub republishes within a minute or two.
+- `.nojekyll` tells GitHub to serve the files as they are. `.gitignore` keeps local-only files (preview config) out of the repository.
+
 ## Files
 
 | File | What it holds |
@@ -80,6 +89,7 @@ To swap a photo: export it at 4:5 (every frame on the site is 4:5 and crops to f
 
 In the built-in (Chromium-based) browser:
 
+- **Live site (3 Dec 2026):** the page, styles, script and photos answer 200 to a request with no sign-in. On the live link at 390×844, with real clicks: «ساعدني أختار هدية» → منعش + ٢٠٠ → no-match message → «ارفع الميزانية إلى ٣٥٠ ر.س» → نسيم أبها 50 ml → product page with 50 ml selected (٢٣٠) → added → cart total ٢٣٠. All six photos and both fonts loaded; no console errors.
 - **Owner photos (3 Dec 2026):** all six load at 1122×1402 on the cover, the collection grid (1440), the product page (390) and as the cart thumbnail (390); no console errors, no horizontal overflow at 1440. The flows were not changed by the photo swap.
 - **Final pass on the delivered files, 390×844, real clicks:** «تصفّح العطور» → collection → the ليل طويق card opened its page (image loaded, 50 ml, ٤٨٠) → header «هدية» → ناعم ومسكي + ٣٥٠ → غيمة, 100 ml at ٣٤٠ (the reason and its button show above the image; budget chips on one line) → product page with 100 ml selected → علبة طَيْف → card with a message only (the «إلى» placeholder shows muted) → total ٣٦٥ → cart line and total ٣٦٥ → demo checkout «عطر واحد بمجموع ٣٦٥ ر.س». No console errors.
 

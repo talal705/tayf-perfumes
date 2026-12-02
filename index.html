@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>طَيْف | عطور سعودية للهدايا</title>
+  <meta name="description" content="طَيْف: ستة عطور بنوتاتها وأحجامها وأسعارها بالريال، ومساعد يرشّح لك عطرًا هدية حسب الطابع والميزانية. علامة سعودية افتراضية ومتجر تجريبي لعرض التصميم.">
+  <meta name="theme-color" content="#FBF8F6">
+  <!-- The design is light-only: stop browsers' automatic dark mode (and the Dark Reader
+       extension) from inverting it. -->
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B1F48'/%3E%3Crect x='13' y='5' width='6' height='5' rx='1' fill='%23FBF8F6'/%3E%3Crect x='8.5' y='11' width='15' height='16' rx='3.5' fill='%23FBF8F6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@300..600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#/" data-logo>طَيْف</a>
+      <nav class="site-nav" aria-label="الأقسام">
+        <a href="#collection">العطور</a>
+        <a href="#/gift">هدية</a>
+      </nav>
+      <button class="cart-button" type="button" data-open-cart aria-haspopup="dialog" aria-label="السلة: فارغة">
+        السلة <span class="cart-count" data-cart-count aria-hidden="true">٠</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Three views share this page; app.js shows one at a time from the address (#/gift, #/perfume/<id>). -->
+    <div data-view="home">
+      <section class="cover" aria-labelledby="cover-title">
+        <div class="wrap cover-grid">
+          <div class="cover-copy">
+            <p class="cover-issue">مجموعة شتاء ٢٠٢٦</p>
+            <h1 id="cover-title" class="cover-title" tabindex="-1">هدية تشبه<br>من تحب</h1>
+            <p class="cover-dek">ستة عطور من طَيْف، لكل واحد طابعه. تصفّحها على مهلك، أو جاوب على سؤالين ونرشّح لك عطرًا يناسب من تهديه.</p>
+            <div class="entries">
+              <a class="entry entry-gift" href="#/gift">
+                <span class="entry-title">ساعدني أختار هدية</span>
+                <span class="entry-note">سؤالان عن الطابع والميزانية، وترشيح مع سببه</span>
+              </a>
+              <a class="entry entry-browse" href="#collection">
+                <span class="entry-title">تصفّح العطور</span>
+                <span class="entry-note">ستة عطور بنوتاتها وأحجامها وأسعارها</span>
+              </a>
+            </div>
+          </div>
+          <figure class="cover-media">
+            <div class="frame">
+              <img src="images/ward-taif.webp" width="1122" height="1402" fetchpriority="high"
+                alt="زجاجة ورد الطائف: قارورة دائرية بعطر وردي وغطاء على شكل وردة فوق حلقة ذهبية">
+            </div>
+            <figcaption><a href="#/perfume/ward-taif">ورد الطائف</a>، أكثر عطورنا طلبًا للهدايا.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="collection" class="collection" aria-labelledby="collection-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="collection-title" class="section-title">العطور</h2>
+            <p>من مسك ناعم إلى عود ثقيل. اختر عطرًا لترى نوتاته وأحجامه وتجهّزه هدية.</p>
+          </div>
+          <ul class="perfume-grid" data-grid></ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="view gift" data-view="gift" hidden aria-labelledby="gift-title">
+      <div class="wrap gift-wrap">
+        <a class="back-link" href="#/">الرئيسية</a>
+        <h1 id="gift-title" class="view-title" tabindex="-1">ساعدني أختار هدية</h1>
+        <p class="view-dek">جاوب على سؤالين، ونرشّح لك عطرًا من مجموعتنا مع سبب اختياره.</p>
+
+        <form class="gift-form" data-gift-form novalidate>
+          <fieldset class="question">
+            <legend><span class="q-num">١</span>أي طابع يحبه؟</legend>
+            <div class="options character-options" data-character-options></div>
+          </fieldset>
+          <fieldset class="question">
+            <legend><span class="q-num">٢</span>كم ميزانيتك؟</legend>
+            <p class="question-hint" id="budget-hint">الميزانية لسعر العطر وحده؛ التغليف تختاره بعد الترشيح.</p>
+            <div class="options budget-options" data-budget-options aria-describedby="budget-hint"></div>
+          </fieldset>
+          <p class="form-error" data-gift-error role="alert" hidden></p>
+          <button class="button button-primary" type="submit">رشّح لي عطرًا</button>
+        </form>
+
+        <div class="gift-result" data-gift-result hidden></div>
+      </div>
+    </section>
+
+    <section class="view product" data-view="product" hidden aria-labelledby="product-title">
+      <div class="wrap product-grid">
+        <figure class="product-media">
+          <div class="frame"><img data-p-img width="1122" height="1402" alt=""></div>
+        </figure>
+
+        <div class="product-info">
+          <a class="back-link" href="#collection">كل العطور</a>
+          <p class="product-character" data-p-character></p>
+          <h1 id="product-title" class="product-title" tabindex="-1" data-p-name></h1>
+          <p class="product-desc" data-p-desc></p>
+          <dl class="notes" data-p-notes></dl>
+
+          <form class="buy" data-buy-form novalidate>
+            <fieldset>
+              <legend>الحجم</legend>
+              <div class="options size-options" data-p-sizes></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>التغليف</legend>
+              <div class="options wrap-options" data-p-wraps></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>بطاقة الإهداء</legend>
+              <label class="check">
+                <input type="checkbox" data-card-toggle>
+                <span>أضف بطاقة مطبوعة برسالتك (مجانًا)</span>
+              </label>
+              <div class="card-editor" data-card-editor hidden>
+                <!-- Preview first, so the phone keyboard never hides it while typing. -->
+                <div class="gift-card" aria-hidden="true">
+                  <p class="gift-card-brand">طَيْف</p>
+                  <p class="gift-card-to" data-preview-to></p>
+                  <p class="gift-card-message" data-preview-message></p>
+                  <p class="gift-card-from" data-preview-from></p>
+                </div>
+                <p class="preview-caption">معاينة البطاقة كما ستُطبع، تتحدّث مع كل حرف تكتبه.</p>
+                <div class="field">
+                  <label for="card-to">إلى</label>
+                  <input id="card-to" name="to" type="text" maxlength="30" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="card-message">الرسالة</label>
+                  <textarea id="card-message" name="message" maxlength="140" rows="3" aria-describedby="card-count"></textarea>
+                  <p class="field-meta" id="card-count" data-card-count></p>
+                </div>
+                <div class="field">
+                  <label for="card-from">من</label>
+                  <input id="card-from" name="from" type="text" maxlength="30" autocomplete="off">
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="summary">
+              <dl class="summary-rows">
+                <div><dt data-sum-size></dt><dd><bdi data-sum-size-price></bdi></dd></div>
+                <div><dt>التغليف</dt><dd data-sum-wrap></dd></div>
+                <div data-sum-card hidden><dt>بطاقة الإهداء</dt><dd>مجانًا</dd></div>
+                <div class="summary-total"><dt>المجموع</dt><dd><bdi data-sum-total></bdi></dd></div>
+              </dl>
+              <p class="form-error" data-buy-error role="alert" hidden></p>
+              <button class="button button-primary button-wide" type="submit">أضف للسلة</button>
+              <p class="added" data-added hidden>
+                <span data-added-text></span>
+                <button class="text-button" type="button" data-open-cart aria-haspopup="dialog">اعرض السلة</button>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-logo">طَيْف</p>
+      <p>طَيْف علامة سعودية افتراضية، وهذا متجر تجريبي لعرض تجربة الشراء: لا يُباع فيه شيء ولا يُطلب فيه دفع.</p>
+    </div>
+  </footer>
+
+  <dialog class="cart-dialog" data-cart-dialog aria-labelledby="cart-title">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h2 id="cart-title" class="cart-title" tabindex="-1">السلة</h2>
+        <button class="icon-button" type="button" data-close aria-label="إغلاق السلة">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="demo-note">متجر تجريبي: لا دفع ولا شحن.</p>
+
+      <div class="cart-body">
+        <ul class="cart-lines" data-cart-lines></ul>
+        <div class="cart-empty" data-cart-empty>
+          <p>سلتك فارغة.</p>
+          <p class="cart-empty-links">
+            <a href="#/gift" data-close>ساعدني أختار هدية</a>
+            <a href="#collection" data-close>تصفّح العطور</a>
+          </p>
+        </div>
+        <div class="cart-done" data-cart-done hidden>
+          <h3 class="cart-done-title" tabindex="-1">تم الطلب التجريبي</h3>
+          <p data-cart-done-text></p>
+        </div>
+      </div>
+
+      <div class="cart-foot" data-cart-foot hidden>
+        <div class="cart-total"><span>المجموع</span><bdi data-cart-total></bdi></div>
+        <button class="button button-primary button-wide" type="button" data-checkout>أكمل الطلب التجريبي</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="visually-hidden" aria-live="polite" data-announcer></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

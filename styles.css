@@ -1,6 +1,7 @@
 /* ==========================================================================
    طَيْف — styles
-   Palette: rose-white paper, plum for headings and actions, plum-tinted ink.
+   Palette: warm beige paper sampled from the banner photo's wall, plum for headings and
+   actions, plum-tinted ink.
    Type: Amiri (display: names, headings, the gift card) + Readex Pro (body, UI).
    Note: never add letter-spacing to Arabic text — it breaks letter joining.
    ========================================================================== */
@@ -9,13 +10,13 @@
   /* Light-only design: keeps browsers' automatic dark mode from inverting it. */
   color-scheme: only light;
 
-  --paper: #FBF8F6;
-  --paper-2: #F2EBE8;
+  --paper: #EAD3BA;   /* the banner photo's wall colour */
+  --paper-2: #E1C8AE;
   --blush: #F0E3E9;
   --plum: #5B1F48;
   --plum-deep: #431535;
   --ink: #2B2128;
-  --ink-2: #6A5664;
+  --ink-2: #5E4A58;   /* ≥4.5:1 on both paper tones */
   --line: rgba(91, 31, 72, 0.16);
   --line-strong: rgba(91, 31, 72, 0.38);
   --error: #A3122E;
@@ -230,6 +231,20 @@ bdi { white-space: nowrap; } /* prices: «٢٠٠ ر.س» never splits across lin
   font-size: 0.85rem;
 }
 
+/* ---------- Banner (home) ----------
+   The whole photo at its own 2:1 ratio, edge to edge, so the rose (left) and the name
+   (right) both stay in view on any width. On short wide screens it is capped to the
+   screen height and trims only wall and stone from top and bottom. */
+
+.banner { background: var(--paper-2); }
+.banner img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - var(--header-h));
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
 /* ---------- Cover (home) ---------- */
 
 .cover { padding-block: clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 7vw, 6rem); }
@@ -349,6 +364,27 @@ bdi { white-space: nowrap; } /* prices: «٢٠٠ ر.س» never splits across lin
   color: var(--plum);
 }
 
+/* Price sort: a native select, so phones use their own picker. */
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin: calc(clamp(2rem, 4vw, 3.5rem) * -0.5) 0 clamp(1.75rem, 3vw, 2.5rem);
+}
+.sort label { color: var(--ink-2); font-weight: 400; }
+.sort select {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--plum);
+  font-size: 1.0625rem; /* 17px: phones don't zoom in on focus */
+  cursor: pointer;
+}
+.sort select:hover { border-color: var(--plum); }
+
 .perfume-grid {
   display: grid;
   gap: 3rem 1.5rem;
@@ -361,6 +397,8 @@ bdi { white-space: nowrap; } /* prices: «٢٠٠ ر.س» never splits across lin
   .perfume-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 3vw, 2.75rem); }
   /* A magazine stagger: the middle column sits lower. */
   .perfume-card:nth-child(3n + 2) { margin-top: 4.5rem; }
+  /* A lone card on the last row takes the middle column, so the grid ends centred. */
+  .perfume-card:last-child:nth-child(3n + 1) { grid-column: 2; margin-top: 4.5rem; }
 }
 
 .perfume-card a { display: block; text-decoration: none; }

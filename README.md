@@ -19,7 +19,7 @@ Then open <http://127.0.0.1:4186>. Opening `index.html` straight from disk (`fil
 - Anyone can open it without an account or sign-in.
 - Only the account owner can change it. Visitors cannot edit the site: what they do (gift helper answers, cart, card text) stays in their own browser and disappears on reload. Others can read or copy the public code, but a copy elsewhere never changes this site.
 - To update the site, commit and push to `main`; GitHub republishes within a minute or two.
-- Link previews (WhatsApp, X…): the page has a canonical address and `og:`/`twitter:` tags pointing at `images/og-tayf.jpg` (1200×630: the ورد الطائف photo beside «طَيْف — هدية تشبه من تحب», rendered from HTML in headless Chrome with the site's fonts). Apps cache previews, so a link already shared before 3 Dec 2026 may keep its old (image-less) preview for a while.
+- Link previews (WhatsApp, X…): the page has a canonical address and `og:`/`twitter:` tags pointing at `images/og-tayf.jpg` (1200×630: the ورد الطائف photo beside «طَيْف — هدية تشبه من تحب» and «عشرة عطور», rendered from HTML in headless Chrome with the site's fonts). Apps cache previews, so a link already shared before 3 Dec 2026 may keep its old (image-less) preview for a while.
 - `.nojekyll` tells GitHub to serve the files as they are. `.gitignore` keeps local-only files (preview config) out of the repository.
 
 ## Files
@@ -29,7 +29,7 @@ Then open <http://127.0.0.1:4186>. Opening `index.html` straight from disk (`fil
 | `index.html` | Header, the three views (home, gift helper, product page), footer, the cart drawer. |
 | `styles.css` | Design tokens at the top (`:root`), then sections in page order. Mobile-first. |
 | `app.js` | The perfume data (`PERFUMES`, `CHARACTERS`, `BUDGETS`, `WRAPS`) and all behaviour. |
-| `images/` | One bottle photo per perfume (WebP, 1122×1402), supplied by the project owner. |
+| `images/` | One bottle photo per perfume (ten, WebP, 1122×1402), supplied by the project owner, plus the link-preview image `og-tayf.jpg`. |
 
 ## How the page works
 
@@ -37,7 +37,7 @@ One page, three views, chosen by the address:
 
 | Address | View |
 | --- | --- |
-| `#/` or nothing | Home: the cover with the two entries «ساعدني أختار هدية» and «تصفّح العطور», then the collection. |
+| `#/` or nothing | Home: a full-width banner photo (`images/hero-tayf.webp`, 1774×887, owner-supplied; the name TAYF is in the photo, so nothing is set over it), then the cover with the two entries «ساعدني أختار هدية» and «تصفّح العطور», the how-it-works steps, and the collection. |
 | `#/gift` | Gift helper: two questions (scent character, budget), then a recommendation. |
 | `#/perfume/<id>` or `#/perfume/<id>/<ml>` | Product page. With `<ml>` that size is preselected (the gift helper uses this so the size and price it quoted are the ones shown). |
 
@@ -76,11 +76,29 @@ All six photos were supplied by the project owner (3 Dec 2026): WebP, 1122×1402
 
 `ward-taif.webp` is also the cover photo, referenced directly in `index.html`.
 
-To swap a photo: export it at 4:5 (every frame on the site is 4:5 and crops to fill with `object-fit: cover`), with its own light background rather than a transparent cut-out, save it under the same file name, and update that perfume's `alt` text in `app.js` to describe the new image.
+### Four perfumes added (3 Dec 2026)
+
+Four more owner-supplied photos (WebP, 1122×1402), bringing the collection to ten:
+
+| File | Perfume | Bottle |
+| --- | --- | --- |
+| `anbar-najd.webp` | عنبر نجد (دافئ وعودي), 50 / 100 ml: ٤٩٥ / ٧٢٠ | Copper-amber bottle with bevelled shoulders, cylindrical bronze cap |
+| `yasmin-jeddah.webp` | ياسمين جدة (زهري), 30 / 50 / 100 ml: ٢١٠ / ٣٢٠ / ٤٩٥ | Faceted bottle, pale gold juice, white flower cap, gold collar |
+| `bahr-umluj.webp` | بحر أملج (منعش), 50 / 100 ml: ٣٢٠ / ٥٩٠ | Rounded turquoise bottle, oval matte-silver cap |
+| `luluah.webp` | لؤلؤة (ناعم ومسكي), 50 / 100 ml: ٣٩٠ / ٦٢٠ | Rounded bottle with a pearly sheen, oval mother-of-pearl cap, silver collar |
+
+Their prices were chosen so that every one of the ten perfumes is the recommendation for at least one character and budget, and منعش and دافئ وعودي at ٢٠٠ ر.س still have no match. Page copy and the link-preview image say «عشرة عطور».
+
+`ALL_PERFUMES` in `app.js` lists every perfume; `PERFUMES` keeps only those with a photo. A perfume added with `image: null` stays off the site (collection, gift helper, cart, and its own address) until its photo is set.
+
+On wide screens the collection is three columns; a lone card on the last row takes the middle column.
+
+Above the grid, «الترتيب حسب السعر» (a native select) orders the cards by starting price (the smallest size, the «من …» on each card): ترتيبنا (data order), من الأرخص للأغلى, or من الأغلى للأرخص. Screen readers hear the new order announced.
 
 ## Design
 
-- Palette: rose-white paper `#FBF8F6`, plum `#5B1F48` for headings and actions, plum-tinted ink `#2B2128`.
+- Palette: warm beige paper `#EAD3BA` (sampled from the banner photo's wall, so the banner meets the page without an edge), a deeper beige `#E1C8AE` for bands and the footer, plum `#5B1F48` for headings and actions, plum-tinted ink `#2B2128`, secondary text `#5E4A58` (at least 4.5:1 on both beiges).
+- The banner shows the whole photo at 2:1 on every width, so the rose stays left and the full name right on phones (390 px: 390×195). On short wide screens it is capped at the screen height and trims only wall and stone.
 - Type: Amiri (display: names, headings, the gift card) and Readex Pro (body and controls), from Google Fonts. No letter-spacing on Arabic text.
 - Magazine devices: a large cover line, a staggered three-column collection on wide screens, notes set as a table of top / heart / base.
 - Numbers use Arabic-Indic digits through one formatter, with `ر.س` after the amount and `<bdi>` isolation; prices never wrap across lines.

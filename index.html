@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>طَيْف | عطور سعودية للهدايا</title>
-  <meta name="description" content="طَيْف: ستة عطور بنوتاتها وأحجامها وأسعارها بالريال، ومساعد يرشّح لك عطرًا هدية حسب الطابع والميزانية. علامة سعودية افتراضية ومتجر تجريبي لعرض التصميم.">
-  <meta name="theme-color" content="#FBF8F6">
+  <meta name="description" content="طَيْف: عشرة عطور بنوتاتها وأحجامها وأسعارها بالريال، ومساعد يرشّح لك عطرًا هدية حسب الطابع والميزانية. علامة سعودية افتراضية ومتجر تجريبي لعرض التصميم.">
+  <meta name="theme-color" content="#EAD3BA">
   <!-- The design is light-only: stop browsers' automatic dark mode (and the Dark Reader
        extension) from inverting it. -->
   <meta name="color-scheme" content="only light">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="ar_SA">
   <meta property="og:site_name" content="طَيْف">
   <meta property="og:title" content="طَيْف | عطور سعودية للهدايا">
-  <meta property="og:description" content="ستة عطور بطابع مختلف، ومساعد يرشّح لك عطرًا هدية حسب الطابع والميزانية. متجر تجريبي لعلامة افتراضية.">
+  <meta property="og:description" content="عشرة عطور بطابع مختلف، ومساعد يرشّح لك عطرًا هدية حسب الطابع والميزانية. متجر تجريبي لعلامة افتراضية.">
   <meta property="og:url" content="https://talal705.github.io/tayf-perfumes/">
   <meta property="og:image" content="https://talal705.github.io/tayf-perfumes/images/og-tayf.jpg">
   <meta property="og:image:width" content="1200">
@@ -49,12 +49,17 @@
   <main id="main" tabindex="-1">
     <!-- Three views share this page; app.js shows one at a time from the address (#/gift, #/perfume/<id>). -->
     <div data-view="home">
+      <!-- Full-width banner: the brand name TAYF is part of the photo, so nothing is set over it. -->
+      <div class="banner">
+        <img src="images/hero-tayf.webp" width="1774" height="887" fetchpriority="high"
+          alt="طَيْف: وردة طائفية وزهر ياسمين وقطعة عود وحبات هيل على حجر فاتح، وبجانبها اسم TAYF">
+      </div>
       <section class="cover" aria-labelledby="cover-title">
         <div class="wrap cover-grid">
           <div class="cover-copy">
             <p class="cover-issue">أهلًا بك في طَيْف</p>
             <h1 id="cover-title" class="cover-title" tabindex="-1">هدية تشبه<br>من تحب</h1>
-            <p class="cover-dek">طَيْف متجر عطور يساعدك تختار هدية. عندنا ستة عطور، لكل واحد طابعه. تصفّحها على مهلك، أو جاوب على سؤالين ونرشّح لك عطرًا يناسب من تهديه، ثم غلّفه واكتب بطاقتك.</p>
+            <p class="cover-dek">طَيْف متجر عطور يساعدك تختار هدية. عندنا عشرة عطور، لكل واحد طابعه. تصفّحها على مهلك، أو جاوب على سؤالين ونرشّح لك عطرًا يناسب من تهديه، ثم غلّفه واكتب بطاقتك.</p>
             <div class="entries">
               <a class="entry entry-gift" href="#/gift">
                 <span class="entry-title">ساعدني أختار هدية</span>
@@ -62,13 +67,13 @@
               </a>
               <a class="entry entry-browse" href="#collection">
                 <span class="entry-title">تصفّح العطور</span>
-                <span class="entry-note">ستة عطور بنوتاتها وأحجامها وأسعارها</span>
+                <span class="entry-note">عشرة عطور بنوتاتها وأحجامها وأسعارها</span>
               </a>
             </div>
           </div>
           <figure class="cover-media">
             <div class="frame">
-              <img src="images/ward-taif.webp" width="1122" height="1402" fetchpriority="high"
+              <img src="images/ward-taif.webp" width="1122" height="1402"
                 alt="زجاجة ورد الطائف: قارورة دائرية بعطر وردي وغطاء على شكل وردة فوق حلقة ذهبية">
             </div>
             <figcaption><a href="#/perfume/ward-taif">ورد الطائف</a>، أكثر عطورنا طلبًا للهدايا.</figcaption>
@@ -86,7 +91,7 @@
             </li>
             <li>
               <h3>نرشّح لك عطرًا</h3>
-              <p>من عطورنا الستة، مع جملة توضح ليش اخترناه وأي حجم يدخل في ميزانيتك.</p>
+              <p>من عطورنا العشرة، مع جملة توضح ليش اخترناه وأي حجم يدخل في ميزانيتك.</p>
             </li>
             <li>
               <h3>جهّزه هدية</h3>
@@ -101,6 +106,14 @@
           <div class="section-head">
             <h2 id="collection-title" class="section-title">العطور</h2>
             <p>من مسك ناعم إلى عود ثقيل. اختر عطرًا لترى نوتاته وأحجامه وتجهّزه هدية.</p>
+          </div>
+          <div class="sort">
+            <label for="sort-price">الترتيب حسب السعر</label>
+            <select id="sort-price" data-sort>
+              <option value="default">ترتيبنا</option>
+              <option value="asc">من الأرخص للأغلى</option>
+              <option value="desc">من الأغلى للأرخص</option>
+            </select>
           </div>
           <ul class="perfume-grid" data-grid></ul>
         </div>

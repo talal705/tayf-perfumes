@@ -22,7 +22,7 @@ const NOTE_LABELS = { top: 'الافتتاحية', heart: 'القلب', base: '�
 
 // Sizes are listed smallest first. `because` completes the gift helper's sentence
 // «اخترنا «…» لأن …». Images are 4:5 WebP photos (1122×1402).
-const PERFUMES = [
+const ALL_PERFUMES = [
   {
     id: 'layl-tuwaiq',
     name: 'ليل طويق',
@@ -89,7 +89,54 @@ const PERFUMES = [
     image: 'images/ghaima.webp',
     alt: 'زجاجة غيمة: زجاجة مربعة بعطر عسلي وغطاء مربع من خشب الجوز فوق حلقة نحاسية',
   },
+  {
+    id: 'anbar-najd',
+    name: 'عنبر نجد',
+    character: 'warm',
+    description: 'عنبر ولبان على قرفة دافئة، عطر هادئ يناسب النهار والمساء.',
+    notes: { top: 'قرفة، فلفل أسود', heart: 'عنبر، لبان', base: 'باتشولي، فانيلا' },
+    because: 'عنبره مع القرفة والفانيلا دافئ وهادئ ويدوم طول اليوم',
+    sizes: [{ ml: 50, price: 495 }, { ml: 100, price: 720 }],
+    image: 'images/anbar-najd.webp',
+    alt: 'زجاجة عنبر نجد: زجاجة نحاسية بعطر عنبري غامق وأكتاف مشطوفة وغطاء أسطواني من البرونز',
+  },
+  {
+    id: 'yasmin-jeddah',
+    name: 'ياسمين جدة',
+    character: 'floral',
+    description: 'ياسمين وفل على مسك ناعم، زهري مشرق كأمسيات جدة.',
+    notes: { top: 'نيرولي، كمثرى', heart: 'ياسمين، فل', base: 'مسك، صندل' },
+    because: 'ياسمينه مع الفل زهري مشرق يذكّر بأمسيات جدة',
+    sizes: [{ ml: 30, price: 210 }, { ml: 50, price: 320 }, { ml: 100, price: 495 }],
+    image: 'images/yasmin-jeddah.webp',
+    alt: 'زجاجة ياسمين جدة: زجاجة مضلّعة بعطر ذهبي فاتح وغطاء أبيض على شكل زهرة فوق حلقة ذهبية',
+  },
+  {
+    id: 'bahr-umluj',
+    name: 'بحر أملج',
+    character: 'fresh',
+    description: 'ملح بحري وليمون وريحان، انتعاش نسمة على شاطئ أملج.',
+    notes: { top: 'ليمون، ملح بحري', heart: 'نيرولي، ريحان', base: 'أخشاب بحرية، مسك' },
+    because: 'ملحه البحري مع الليمون والريحان منعش كنسمة على الشاطئ',
+    sizes: [{ ml: 50, price: 320 }, { ml: 100, price: 590 }],
+    image: 'images/bahr-umluj.webp',
+    alt: 'زجاجة بحر أملج: زجاجة مستديرة من زجاج فيروزي وغطاء بيضاوي فضي مطفي',
+  },
+  {
+    id: 'luluah',
+    name: 'لؤلؤة',
+    character: 'soft',
+    description: 'مسك أبيض وزهر أبيض على كشمير ناعم، نظيف وهادئ.',
+    notes: { top: 'برغموت، ألدهيد', heart: 'زهر أبيض، سوسن', base: 'مسك أبيض، كشمير' },
+    because: 'مسكه الأبيض مع لمسة الكشمير نظيف وناعم كقماش الحرير',
+    sizes: [{ ml: 50, price: 390 }, { ml: 100, price: 620 }],
+    image: 'images/luluah.webp',
+    alt: 'زجاجة لؤلؤة: زجاجة مستديرة بلمعة لؤلؤية وغطاء بيضاوي من الصدف فوق حلقة فضية',
+  },
 ];
+
+// Only perfumes with a photo appear on the site (collection, gift helper, product pages, cart).
+const PERFUMES = ALL_PERFUMES.filter((perfume) => perfume.image);
 
 const CARD_MAX = 140;
 
@@ -133,7 +180,17 @@ const imageHTML = (perfume) => `
 
 /* ---------- Collection ---------- */
 
-$('[data-grid]').innerHTML = PERFUMES.map((perfume) => `
+const grid = $('[data-grid]');
+const sortSelect = $('[data-sort]');
+
+// Price order uses each perfume's starting price (its smallest size), the «من …» on its card.
+const SORTS = {
+  default: { label: 'ترتيبنا', order: () => 0 },
+  asc: { label: 'من الأرخص للأغلى', order: (a, b) => a.sizes[0].price - b.sizes[0].price },
+  desc: { label: 'من الأغلى للأرخص', order: (a, b) => b.sizes[0].price - a.sizes[0].price },
+};
+
+const cardHTML = (perfume) => `
   <li class="perfume-card">
     <a href="#/perfume/${perfume.id}">
       <div class="frame">${imageHTML(perfume)}</div>
@@ -144,7 +201,19 @@ $('[data-grid]').innerHTML = PERFUMES.map((perfume) => `
         <span>من <bdi>${sar(perfume.sizes[0].price)}</bdi></span>
       </p>
     </a>
-  </li>`).join('');
+  </li>`;
+
+function renderGrid() {
+  const sort = SORTS[sortSelect.value];
+  grid.innerHTML = [...PERFUMES].sort(sort.order).map(cardHTML).join('');
+}
+
+sortSelect.addEventListener('change', () => {
+  renderGrid();
+  announce(`رُتّبت العطور: ${SORTS[sortSelect.value].label}`);
+});
+
+renderGrid();
 
 /* ---------- Gift helper ---------- */
 
@@ -351,7 +420,7 @@ function updatePreview() {
   // Placeholders (muted) show only until the visitor types; the printed card has their words.
   pd.previewTo.textContent = to ? `إلى ${to}` : 'إلى من تحب';
   pd.previewTo.classList.toggle('is-placeholder', !to);
-  pd.previewMessage.textContent = message || 'اكتب رسالتك وستظهر هنا.';
+  pd.previewMessage.textContent = message || 'اكتب ما تشعر به.';
   pd.previewMessage.classList.toggle('is-placeholder', !message);
   pd.previewFrom.textContent = from ? `من ${from}` : '';
   pd.count.textContent = `الأحرف: ${num(pd.message.value.length)} من ${num(CARD_MAX)}`;
